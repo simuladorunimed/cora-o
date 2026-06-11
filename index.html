@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💚 Coração AR - Você é muito especial</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: linear-gradient(135deg, #0d1b0f 0%, #0a2a18 50%, #0d1b0f 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Georgia', serif;
+    color: #c8ffd4;
+  }
+  h1 {
+    font-size: clamp(1.2rem, 4vw, 1.8rem);
+    text-align: center;
+    margin-bottom: 8px;
+    color: #50e890;
+    text-shadow: 0 0 20px rgba(80,232,144,0.5);
+    letter-spacing: 2px;
+  }
+  .subtitle {
+    font-size: 0.9rem;
+    color: #7ecf9a;
+    margin-bottom: 24px;
+    text-align: center;
+    font-style: italic;
+  }
+  model-viewer {
+    width: min(90vw, 520px);
+    height: min(90vw, 520px);
+    background-color: transparent;
+    --poster-color: transparent;
+    border-radius: 50%;
+    box-shadow: 0 0 60px rgba(0,200,80,0.25), 0 0 120px rgba(0,200,80,0.10);
+  }
+  .msg {
+    margin-top: 20px;
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    color: #ffd700;
+    text-shadow: 0 0 12px rgba(255,215,0,0.7);
+    text-align: center;
+    font-style: italic;
+    letter-spacing: 1px;
+  }
+  .badge {
+    margin-top: 12px;
+    font-size: 0.75rem;
+    color: #4a8f60;
+    text-align: center;
+  }
+  .controls {
+    display: flex; gap: 12px; margin-top: 18px; flex-wrap: wrap; justify-content: center;
+  }
+  button {
+    background: rgba(0,200,80,0.15);
+    border: 1px solid #50e890;
+    color: #50e890;
+    padding: 8px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.3s;
+  }
+  button:hover { background: rgba(0,200,80,0.3); }
+</style>
+</head>
+<body>
+
+<h1>💚 Coração WebAR</h1>
+<p class="subtitle">Gire · Explore · Sinta</p>
+
+<model-viewer
+  id="heartViewer"
+  src="heart_ar.glb"
+  alt="Coração esmeralda animado flutuante"
+  auto-rotate
+  auto-rotate-delay="0"
+  rotation-per-second="30deg"
+  camera-controls
+  touch-action="pan-y"
+  animation-name="FloatAndSpin"
+  autoplay
+  shadow-intensity="0.8"
+  shadow-softness="1"
+  environment-image="neutral"
+  exposure="1.2"
+  tone-mapping="commerce"
+  ar
+  ar-modes="webxr scene-viewer quick-look"
+  ar-scale="fixed"
+  ar-placement="floor"
+  xr-environment>
+  <button slot="ar-button" style="
+    background: rgba(0,0,0,0.7);
+    border: 1px solid #50e890;
+    border-radius: 20px;
+    color: #50e890;
+    padding: 8px 16px;
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    font-size: 0.85rem;
+  ">
+    📱 Ver em AR
+  </button>
+</model-viewer>
+
+<p class="msg">"Você é muito especial ❤️"</p>
+<p class="badge">Arraste para girar · Pinça para zoom · Toque em AR para ver no mundo real</p>
+
+<div class="controls">
+  <button onclick="document.getElementById('heartViewer').play({repetitions: Infinity})">▶ Play</button>
+  <button onclick="document.getElementById('heartViewer').pause()">⏸ Pause</button>
+  <button onclick="document.getElementById('heartViewer').cameraOrbit='0deg 75deg 0.35m'">🔄 Reset</button>
+</div>
+
+<script>
+  const viewer = document.getElementById('heartViewer');
+  viewer.addEventListener('load', () => {
+    viewer.play({repetitions: Infinity});
+    console.log('✅ Coração AR carregado com sucesso');
+  });
+</script>
+</body>
+</html>
